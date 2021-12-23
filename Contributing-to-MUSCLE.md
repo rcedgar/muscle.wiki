@@ -1,5 +1,5 @@
 ### Please discuss your idea first
-Suggestions are welcome. Please check with me before doing too much work to make sure that your idea is compatible with my idiosyncratic work habits and my plans for MUSCLE, I suggest opening an issue here on github or by all means send me an email (you can find my contact info at [https://drive5.com/about.html](https://drive5.com/about.html).
+Suggestions are welcome. Please check with me before doing too much work to make sure that your idea is compatible with my idiosyncratic work habits and my plans for MUSCLE, I suggest opening an issue here on github or by all means send me an email (you can find my contact info at [https://drive5.com/about.html](https://drive5.com/about.html)).
 
 ### Open-source newbie alert
 I am new to open-source collaboration. In the past, I've usually made source code publicly available as public domain or under and open-source license on my own web site where I've been solely responsible for documentation, new features, maintenance, bug fixes etc. 
