@@ -6,7 +6,7 @@ I am new to open-source collaboration. In the past, I've usually made source cod
 
 At the time of writing (late 2021) I'm trying to learn more about git, github, CI/CD, actions, workflows and so on; altogether there is surely a lot I don't know compared to developers who have been using these tools for a few years.
 
-### Packaging and distribution of MUSCLE
+### Help! Packaging and distribution of MUSCLE
 The area where I am most ignorant and could use the most help is ensuring that updates to MUSCLE are delivered and distributed to the wider community via package repositories and tools such as Debian, Cygwin and so on.
 
 ## TL;DR TMI
