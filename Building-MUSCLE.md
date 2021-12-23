@@ -8,6 +8,10 @@ You can use the [free edition of Visual Studio for C++](https://visualstudio.mic
 
 At the time of writing I'm using Microsoft Visual Studio Community 2022 v17.0.4, this is likely to change as updates to VS are released. Generally the project imports seamlessly into new releases. Everything in the project is pretty standard for a C++ console project, except for a pre-build step which embeds git version information into the executable so that it can be displayed at runtime. This step checks whether [Cygwin](https://www.cygwin.com/) is installed. If Cygwin is found, then the git version in `gitver.txt` is updated.
 
+### Building under Cygwin on Windows
+
+I don't generally do this because the native Windows executable compiled by Visual Studio is compatible with Cygwin (thought of course Cygwin paths are not interpreted, you must use native Windows paths). Using the native gcc package for Cygwin seems to produce a 32-bit exe which is limited to 2Gb RAM. You can probably compile a 64-bit exe using the `mingw64-x86_64-gcc` package; I haven't investigated this. Please let me know if you can provide a robust recipe for compiling a 64-bit exe with OpenMP under Cygwin.
+
 ### Building under Linux
 
 Change to the `src/` directory and run `make`. The Makefile requires that g++, make and git are installed.
