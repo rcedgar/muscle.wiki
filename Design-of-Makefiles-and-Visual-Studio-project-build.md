@@ -1,6 +1,6 @@
 ### Design objectives
 
-1. A Visual Studio project is the primary source, because this is my preferred development environment.
+1. The Visual Studio project is the primary source, because this is my preferred development environment.
 
 2. Binary files such as object files and the executable must be written to a separate directory to avoid polluting the directory containing the source code and to avoid collisions where different object files have the same pathname (e.g., object files `xyz.o` for Linux and OSX).
 
