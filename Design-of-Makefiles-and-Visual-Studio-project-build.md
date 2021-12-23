@@ -10,6 +10,10 @@
 
 5. The following platforms must be continuously supported without manual intervention (e.g. editing Makefiles) when the project is updated: (a) the setup I use at home for on-going development, (b) Linux under WSL at home, (c) common Linux variants which a user might have, (d) ditto OSX, (e) github runners for Linux, OSX and Windows to enable CI/CD workflows.
 
+6. The source code and build mechanism must be broadly portable to compiler and operating systems in common use.
+
+For me, it turned out to be very challenging to meet these objectives in practice.
+
 ### Platform-specific build directory name
 
 Visual Studio automatically constructs separate sub-directories for each distinct platform (e.g., `x64/Release`). In the `Makefile`, I use a shell escape to assign the output of `uname` to a variable named `$(OS)`:
