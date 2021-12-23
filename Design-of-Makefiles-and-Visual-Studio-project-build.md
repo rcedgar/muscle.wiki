@@ -1,6 +1,60 @@
+### Design objectives
 
-1. Binary files such as object files and the executable must be written to a separate directory to avoid polluting the directory containing the source code. (I do know about .gitignore and other means for hiding selected files; other suggestions are welcome but so far these do not work well for me).
+1. Binary files such as object files and the executable must be written to a separate directory to avoid polluting the directory containing the source code and to avoid collisions where different object files have the same pathname (e.g., object files `xyz.o` for Linux and OSX).
 
-2. A version control commit identifier must be embedded in the source code so that it can be displayed at runtime. This embedding must be automated such that the identifier is written only if a source code file has been updated. This requirement is to ensure that an "up to date" source code directory does not trigger a re-build. This seems like a simple and common requirement, but I found it very difficult to implement in a way that is compatible both with Visual Studio's proprietary build system and with a Makefile.
+2. A version control commit identifier must be embedded in the source code so that it can be displayed at runtime. This embedding must be automated such that the identifier is written only if a source code file has been updated. The latter is to ensure that an "up to date" source code directory does not trigger a re-build. It seems that version embedding along these lines should be a simple and common requirement, but I found it very difficult to implement in a way that is compatible both with Visual Studio's proprietary build system and with a Makefile.
 
-3. A Makefile must not require manual updates when the list of source files and headers changes. This could be solved either (a) by generating a Makefile from the Visual Studio project files (as attempted in [github.com/rcedgar/vcxproj2makefile](github.com/rcedgar/vcxproj2makefile)), or (b) by using wildcards to include all source and header files. Originally I was using `vcxproj2makefile.py`, but this turned out to be rather fragile and didn't do a good job of accommodating tweaks needed to compile on different platforms. At the time of writing I am trying to implement strategy (b). My concern about (b) is that it will include "orphaned" source files that are no longer needed in the build. These are likely to arise for a couple of reasons: because Visual Studio ignores files that are not explicitly included in the project, and (I suspect) by merging of different branches by git, though I don't understand the merge process very well at this point. Orphaned source files which break the build will hopefully be identified by a CI workflow which I'm also working on implementing.
+3. A Makefile must not require manual updates when the list of source files and headers changes. This could be solved either (a) by generating a Makefile from the Visual Studio project files (as attempted in [github.com/rcedgar/vcxproj2makefile](github.com/rcedgar/vcxproj2makefile)), or (b) by using wildcards to include all source and header files. When I first committed MUSCLE to github I was using `vcxproj2makefile.py`, but this turned out to be rather fragile and didn't do a good job of accommodating tweaks needed to compile on different platforms. At the time of writing I am trying to implement strategy (b). My concern about (b) is that it will include "orphaned" source files that are no longer needed in the build. These are likely to arise for a couple of reasons: (1) because Visual Studio does not enforce git integration and ignores files that are not explicitly included in the project, and (2) by merging of different branches by git, though I don't understand the merge process very well at this point. Orphaned source files which break the build will hopefully be identified by a CI workflow which I'm also working on implementing.
+
+4. The following platforms must be continuously supported without manual intervention (e.g. editing Makefiles) when the project is updated: (a) the setup I use at home for on-going development, (b) Linux under WSL at home, (c) common Linux variants which a user might have, (d) ditto OSX, (e) github runners for Linux, OSX and Windows to enable CI/CD workflows.
+
+### Platform-specific build directory name
+
+Visual Studio automatically constructs separate sub-directories for each distinct platform (e.g., `x64/Release`). In the `Makefile`, I use a shell escape to assign the output of `uname` to a variable named `$(OS)`:
+
+<pre>
+OS := $(shell uname)
+</pre>
+
+A list of object filenames with the platform name directory prefix is constructed by a shell escape to `sed`:
+
+<pre>
+OBJS := $(shell echo *.cpp | sed "-es/^/$(OS)\//" | sed "-es/ / $(OS)\//g" | sed "-es/\.cpp/.o/g")
+</pre>
+
+### Commit identifier string
+
+This git command is used to generate a string which identifies the commit:
+
+<pre>
+git describe --abbrev=6 --dirty --long --always
+</pre>
+
+This returns something like `cada96-dirty`, where `dirty` indicates there are uncommitted changes. This string must be surrounded by quotes because I couldn't figure out a way to put quotes around an unquoted string taken from an `#include` file. Quotes are added using `sed`:
+
+<pre>
+git describe --abbrev=6 --dirty --long --always | sed '-es/^\(.*\)$/"\1"/' > gitver.txt
+</pre>
+
+In `myutils.cpp` the string is embedded using `#include "gitver.txt"`. Probably the requirement for `sed` could be eliminated by using something like 
+
+<pre>
+echo \" $(git...) \"
+</pre>
+
+but `sed` has worked fine on every platform where I have tested so far.
+
+### Triggering the commit identifier string under Visual Studio
+
+A pre-build event runs `gitver.bat`, which checks whether [Cygwin](https://www.cygwin.com/) is installed by testing whether the file `c:\cygwin64\bin\bash.exe` exists. If Cygwin is not installed, nothing happens and the build will continue without updating `gitver.txt`. This ensures that the build will work on Windows platforms where Cygwin is not installed, e.g. a github workflow runner. If Cygwin is installed, a bash script is run which requires that the Cygwin version of git is installed. I prefer Cygwin to requiring a native Windows version of `git` because I don't know a robust solution to ensure that git is in the PATH when the pre-build event runs.
+
+### Triggering in the Makefile
+
+The Makefile has the following dependency:
+
+<pre>
+gitver.txt : $(SRCS)
+    bash ./gitver.bash
+</pre>
+
+The `$(SRCS)` variable has the source filenames obtained by running `ls` in the shell: `SRCS := $(shell ls *.cpp *.h)`. Probably there is a way to do this using make wildcards but I'm a make novice and the Makefile syntax is baffling; this seems good enough to me.
