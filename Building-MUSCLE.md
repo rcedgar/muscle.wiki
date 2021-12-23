@@ -4,7 +4,7 @@ This page is a how-to. See [build design wiki page](Design-of-Makefiles-and-Visu
 
 ### Building under Visual Studio on Windows
 
-You can use the [free edition of Visual Studio](https://visualstudio.microsoft.com/downloads/). Open the `muscle.sln` solution file, select `Release` build on the `x64` platform and select Build Solution (F7).
+You can use the [free edition of Visual Studio for C++](https://visualstudio.microsoft.com/downloads/). Open the `muscle.sln` solution file, select `Release` build on the `x64` platform and select Build Solution (F7).
 
 At the time of writing I'm using Microsoft Visual Studio Community 2022 v17.0.4, this is likely to change as updates to VS are released. Generally the project imports seamlessly into new releases. Everything in the project is pretty standard for a C++ console project, except for a pre-build step which embeds git version information into the executable so that it can be displayed at runtime. This step checks whether [Cygwin](https://www.cygwin.com/) is installed. If Cygwin is found, then the git version in `gitver.txt` is updated.
 
