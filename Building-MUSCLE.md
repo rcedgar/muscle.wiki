@@ -18,11 +18,11 @@ The first post of MUSCLE v5 had several compiler portability issues. Most of the
 
 ### Building under Linux
 
-Change to the `src/` directory and run `make`. The Makefile requires that g++, make and git are installed.
+Change to the `src/` directory and run `make`. The Makefile requires that g++, make, sed and git are installed.
 
 ### Building under OSX
 
-Change to the `src/` directory and run `make`. The Makefile requires that gcc v11, make and git are installed. Note that in recent releases of OSX, "gcc" is an alias for clang. You must install genuine gcc v11 and its OpenMP library; currently `brew install gcc` does this.
+Change to the `src/` directory and run `make`. The Makefile requires that gcc v11, make, sed and git are installed. Note that in recent releases of OSX, "gcc" is an alias for clang. You must install genuine gcc v11 and its OpenMP library; currently `brew install gcc` does this.
 
 ### Building using a github workflow
 
