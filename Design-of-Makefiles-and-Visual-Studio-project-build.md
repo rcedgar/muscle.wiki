@@ -28,6 +28,17 @@ A list of object filenames with the platform name directory prefix is constructe
 OBJS := $(shell echo *.cpp | sed "-es/^/$(OS)\//" | sed "-es/ / $(OS)\//g" | sed "-es/\.cpp/.o/g")
 </pre>
 
+### Working around gcc problems under OSX
+
+In recent releases of OSX, there are two big compatibility problems: `gcc` is an alias for `clang`, and [OpenMP](https://www.openmp.org/) is not supported by the default installation of `clang`. This is solved by requiring that `gcc-11` is installed, which can typically be done by `brew install gcc` or similar. The Makefile re-assigns `$CXX` on OSX (where `uname` returns `Darwin`) to ensure that genuine `gcc` is used:
+
+<pre>
+CXX := g++
+ifeq ($(OS),Darwin)
+    CXX := g++-11
+endif
+</pre>
+
 ### Commit identifier string
 
 This git command is used to generate a string which identifies the commit:
@@ -54,7 +65,7 @@ but `sed` has worked fine on every platform where I have tested so far.
 
 A pre-build event runs `gitver.bat`, which checks whether [Cygwin](https://www.cygwin.com/) is installed by testing whether the file `c:\cygwin64\bin\bash.exe` exists. If Cygwin is not installed, nothing happens and the build will continue without updating `gitver.txt`. This ensures that the build will work on Windows platforms where Cygwin is not installed, e.g. a github workflow runner. If Cygwin is installed, a bash script is run which requires that the Cygwin version of git is installed. I prefer Cygwin to requiring a native Windows version of `git` because I don't know a robust solution to ensure that git is in the PATH when the pre-build event runs.
 
-### Triggering in the Makefile
+### Triggering the commit identifier string in the Makefile
 
 The Makefile has the following dependency:
 
