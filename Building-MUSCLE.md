@@ -16,14 +16,12 @@ Change to the `src/` directory and run `make`. The Makefile requires that g++, m
 
 Change to the `src/` directory and run `make`. The Makefile requires that gcc v11, make and git are installed. Note that in recent releases of OSX, "gcc" is an alias for clang. You must install genuine gcc v11 and its OpenMP library; currently `brew install gcc` does this.
 
-### Building for Linux using a github workflow
+### Building using a github workflow
 
-See [build_linux.yml](https://github.com/rcedgar/muscle/blob/main/.github/workflows/build_linux.yml). You can run this workflow under the Actions tab in github.
+See these workflows under the .github/ directory of the repo (if you see placeholders check the rce-dev branch):
 
-### Building for OSX using a github workflow
+[build_linux.yml](https://github.com/rcedgar/muscle/blob/main/.github/workflows/build_linux.yml)
 
-See [build_osx.yml](https://github.com/rcedgar/muscle/blob/main/.github/workflows/build_osx.yml). You can run this workflow under the Actions tab in github.
+[build_osx.yml](https://github.com/rcedgar/muscle/blob/main/.github/workflows/build_osx.yml)
 
-### Building for Windows using a github workflow
-
-See [build_windows.yml](https://github.com/rcedgar/muscle/blob/main/.github/workflows/build_windows.yml). You can run this workflow under the Actions tab in github.
+[build_windows.yml](https://github.com/rcedgar/muscle/blob/main/.github/workflows/build_windows.yml)
