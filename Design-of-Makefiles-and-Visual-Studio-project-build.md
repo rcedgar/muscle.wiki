@@ -1,3 +1,7 @@
+### How to build MUSCLE
+
+This page is about design, if you just want to know how to build see [Building MUSCLE](Building-MUSCLE).
+
 ### Design objectives
 
 1. The Visual Studio project is the primary source, because this is my preferred development environment.
