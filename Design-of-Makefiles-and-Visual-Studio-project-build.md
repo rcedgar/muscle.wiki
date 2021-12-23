@@ -2,7 +2,7 @@
 
 1. The Visual Studio project is the primary source, because this is my preferred development environment.
 
-2. Binary files such as object files and the executable must be written to a separate directory to avoid polluting the directory containing the source code and to avoid collisions where different object files have the same pathname (e.g., object files `xyz.o` for Linux and OSX).
+2. Binary files such as object files and the executable must be written to a separate directory for each target platform (Linux, OSX, Windows) to avoid polluting the directory containing the source code and to avoid collisions where different object files have the same pathname (e.g., object files `xyz.o` for Linux and OSX).
 
 3. A version control commit identifier must be embedded in the source code so that it can be displayed at runtime. This embedding must be automated such that the identifier is written only if a source code file has been updated. The latter is to ensure that an "up to date" source code directory does not trigger a re-build. It seems that version embedding along these lines should be a simple and common requirement, but I found it very difficult to implement in a way that is compatible both with Visual Studio's proprietary build system and with a Makefile.
 
