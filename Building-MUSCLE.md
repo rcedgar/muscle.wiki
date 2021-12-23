@@ -14,7 +14,7 @@ I don't generally do this because the native Windows executable compiled by Visu
 
 ### Compiler dependencies and options
 
-The first post of MUSCLE v5 had several compiler portability issues. Most of these turned out to be caused by `typedef unsigned char byte;` which conflicts with `std::byte` in recent versions of C++. This is solved by `#define byte __mybyte__`. I've tested the most recent code and Makefile (which might be found in the rce-dev branch) on a wide range of compilers including gcc versions from v8 to v11 and it seems to be much more portable now.
+The first post of MUSCLE v5 had several compiler portability issues. Most of these turned out to be caused by `typedef unsigned char byte;` which conflicts with `std::byte` in recent versions of C++. This is solved by `#define byte __mybyte__` in `myutils.cpp`. At the time of writing, I've tested the most recent code and Makefile (which might be found in the rce-dev branch) on a wide range of compilers including gcc versions from v8 to v11 and it seems to be much more portable now.
 
 ### Building under Linux
 
