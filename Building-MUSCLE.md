@@ -14,7 +14,7 @@ I don't generally do this because the native Windows executable compiled by Visu
 
 ### Compiler dependencies and options
 
-The first post of MUSCLE v5 had several compiler portability issues. Most of these turned out to be caused by `typedef unsigned char byte;` which conflicts with `std::byte` in recent versions of C++. This is solved by `#define byte __mybyte__` in `myutils.cpp`. At the time of writing, I've tested the most recent code and Makefile (which might be found in the rce-dev branch) on a wide range of compilers including gcc versions from v8 to v11 and it seems to be much more portable now.
+The first post of MUSCLE v5 had several compiler portability issues. Most of these turned out to be caused by `typedef unsigned char byte;` which conflicts with `std::byte` in recent versions of C++. This is solved by `#define byte __mybyte__` in `myutils.cpp`. At the time of writing, I've tested the most recent code and Makefile (Version 5.1) on a wide range of compilers including gcc versions from v8 to v11 and it seems to be much more portable now.
 
 ### Building under Linux
 
@@ -22,7 +22,9 @@ Change to the `src/` directory and run `make`. The Makefile requires that g++, m
 
 ### Building under OSX
 
-Change to the `src/` directory and run `make`. The Makefile requires that gcc v11, make, sed and git are installed. Note that in recent releases of OSX, "gcc" is an alias for clang. You must install genuine gcc v11 and its OpenMP library; currently `brew install gcc` does this.
+Change to the `src/` directory and run `make`. The Makefile requires that gcc v11, make, sed and git are installed. Note that in recent releases of OSX, "gcc" is an alias for clang. You must install genuine gcc v11 and its OpenMP library; currently `brew install gcc` does this.   
+
+Unfortunately, the OSX build creates a binary that requires gcc-11 to be installed when the binary is run (see [https://github.com/rcedgar/muscle/issues/21](https://github.com/rcedgar/muscle/issues/21)). If you have a solution to this, please post a message to issue #21.
 
 ### Building using a github workflow
 
