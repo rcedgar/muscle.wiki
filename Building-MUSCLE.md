@@ -28,7 +28,7 @@ Unfortunately, the OSX build creates a binary that requires gcc-11 to be install
 
 ### Building using a github workflow
 
-See these workflows under the .github/ directory of the repo (if you see placeholders check the rce-dev branch):
+See these workflows under the .github/ directory of the repo.
 
 [build_linux.yml](https://github.com/rcedgar/muscle/blob/main/.github/workflows/build_linux.yml)
 
